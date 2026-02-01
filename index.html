@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Be My Valentine?</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Comic+Neue:700&display=swap" rel="stylesheet">
+
+<style>
+body{
+    margin:0;
+
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='90' height='90'><text x='5' y='35' font-size='28'>💗</text><text x='45' y='75' font-size='28'>🧡</text></svg>");
+    background-repeat: repeat;
+    background-size: 90px 90px;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    font-family:'Comic Neue', cursive;
+}
+
+.card{
+    width:280px;
+    background:white;
+    border-radius:20px;
+    padding:20px 16px;
+    text-align:center;
+    box-shadow:0 12px 25px rgba(0,0,0,0.15);
+}
+
+.flowers{
+    font-size:22px;
+    margin-bottom:6px;
+}
+
+h1{
+    color:#ff4fa0;
+    font-size:24px;
+    margin:10px 0;
+}
+
+.characters{
+    font-size:52px;
+    margin:10px 0;
+}
+
+/* hugging bears */
+.bears{
+    font-size:38px;
+    margin:8px 0 12px;
+}
+
+.buttons{
+    margin-top:12px;
+    position:relative;
+}
+
+button{
+    font-size:18px;
+    padding:8px 18px;
+    border:none;
+    border-radius:12px;
+    cursor:pointer;
+    margin:6px;
+    font-family:'Comic Neue', cursive;
+}
+
+.yes{
+    background:#ff4fa0;
+    color:white;
+}
+
+.no{
+    background:#eeeeee;
+    position:relative;
+}
+
+.from{
+    margin-top:14px;
+    font-size:15px;
+    color:#ff4fa0;
+}
+
+/* confetti */
+.confetti{
+    position:fixed;
+    width:8px;
+    height:12px;
+    top:-20px;
+    animation:fall linear forwards;
+    z-index:9999;
+}
+
+@keyframes fall{
+    to{
+        transform:translateY(110vh) rotate(360deg);
+        opacity:0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <audio id="yesSound" src="yay.mp3"></audio>
+
+    <div class="flowers">🌸 🌸 🌸</div>
+
+    <h1>Will you be my Valentine?</h1>
+
+    <div class="characters">🐰 💕 🐢</div>
+
+    <!-- hugging bears -->
+    <div class="bears">🐻 🤍 🐻‍❄️</div>
+
+    <div class="buttons">
+        <button class="yes" id="yesBtn" onclick="yesClick()">Yes</button>
+        <button class="no" id="noBtn">No</button>
+    </div>
+
+    <div class="from">– Jacob, your everything 💗</div>
+
+</div>
+
+<script>
+let noRunAwayEnabled = false;
+
+/* cute random YES messages */
+const yesMessages = [
+    "YIPEEEEE!! 💗💗💗",
+    "OMG YAYYY!!! 🥹💕",
+    "I’M SO HAPPY RIGHT NOW 😭💖",
+    "BEST YES EVER 🐰💘🐢",
+    "AHHHH YOU MADE MY DAY 💗✨",
+    "HAPPY VALENTINE’S DAYYYYY 💞"
+];
+
+function yesClick(){
+
+    const yesBtn = document.getElementById("yesBtn");
+    yesBtn.textContent = "Yes ✓";
+    yesBtn.disabled = true;
+
+    const sound = document.getElementById("yesSound");
+    sound.currentTime = 0;
+    sound.play();
+
+    const randomMessage =
+        yesMessages[Math.floor(Math.random() * yesMessages.length)];
+
+    const confettiCount = Math.floor(Math.random() * 40) + 30;
+
+    for(let i=0;i<confettiCount;i++){
+        createConfetti();
+    }
+
+    setTimeout(() => {
+        alert(randomMessage);
+    }, 500);
+}
+
+/* confetti */
+function createConfetti(){
+    const confetti = document.createElement("div");
+    confetti.className = "confetti";
+
+    const colors = ["#ff4fa0", "#ffd6ea", "#ff9fcf", "#ffffff", "#ffb347"];
+    confetti.style.backgroundColor =
+        colors[Math.floor(Math.random() * colors.length)];
+
+    confetti.style.left = Math.random() * window.innerWidth + "px";
+    confetti.style.animationDuration = (Math.random() * 2 + 2) + "s";
+
+    document.body.appendChild(confetti);
+
+    setTimeout(() => {
+        confetti.remove();
+    }, 3500);
+}
+
+/* after 5 seconds, enable runaway NO button */
+setTimeout(() => {
+    noRunAwayEnabled = true;
+}, 5000);
+
+const noBtn = document.getElementById("noBtn");
+
+/* desktop */
+noBtn.addEventListener("mouseenter", runAway);
+
+/* mobile */
+noBtn.addEventListener("touchstart", runAway);
+
+function runAway(){
+    if(!noRunAwayEnabled) return;
+
+    const padding = 20;
+    const maxX = window.innerWidth - noBtn.offsetWidth - padding;
+    const maxY = window.innerHeight - noBtn.offsetHeight - padding;
+
+    const x = Math.random() * maxX;
+    const y = Math.random() * maxY;
+
+    noBtn.style.position = "fixed";
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+}
+</script>
+
+</body>
+</html>
